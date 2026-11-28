@@ -31,3 +31,18 @@ jobs:
         with:
           name: chromatic-aura
           path: build/libs/*.jar
+
+      - name: Debug - find real GUI class names
+        if: failure()
+        run: |
+          echo "### Gui classes in Minecraft jars"
+          for j in $(find ~/.gradle -name '*.jar' 2>/dev/null); do
+            unzip -l "$j" 2>/dev/null | grep -E 'net/minecraft/client/gui/Gui[A-Za-z]*\.class' | sed "s|^|$(basename $j): |"
+          done | head -40
+          echo "### HudElement signature"
+          for j in $(find ~/.gradle -name 'fabric-rendering-v1*.jar' -o -name 'fabric-api*.jar' 2>/dev/null); do
+            if unzip -l "$j" 2>/dev/null | grep -q 'hud/HudElement.class'; then
+              javap -cp "$j" net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
+              break
+            fi
+          done
