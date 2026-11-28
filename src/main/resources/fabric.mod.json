@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "chromaticaura",
+  "version": "${version}",
+  "name": "Chromatic Aura",
+  "description": "Chromatic : Genesis style aura synced with Spotify.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.you.aura.AuraMod"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.3-",
+    "fabric-api": "*"
+  }
+}
